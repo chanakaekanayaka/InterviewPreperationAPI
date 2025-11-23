@@ -1,107 +1,98 @@
+/* Import fonts and Tailwind */
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
-@theme{
-    --front-display:"urbanist", sans-serif;
+@theme {
+    --font-display:"Urbanist", sans-serif;
     --breakpoint-3xl:1920px;
-    --color-primary:#FF9324;
+    --color-primary:#4F46E5;   /* Indigo */
+    --color-secondary:#06B6D4; /* Cyan */
+    --color-accent:#F97316;    /* Orange */
+    --color-dark:#1E293B;      /* Slate */
+    --color-light:#F9FAFB;     /* Light Gray */
 }
 
-@layer base{
-    html{
+@layer base {
+    html {
         font-family: var(--font-display);
     }
 
-    body{
-    background-color: #fcfbfc;
-    overflow: hidden;
-}
+    body {
+        background-color: var(--color-light);
+        overflow-y: scroll;       /* allow vertical scrolling */
+        scrollbar-width: none;    /* Firefox: hide scrollbar */
+    }
+
+    /* Chrome, Safari, Edge: hide scrollbar */
+    body::-webkit-scrollbar {
+        display: none;
+    }
 }
 
-/*custom scrollbar styling*/
-.custom-scrollbar::-webkit-scrollbar{
+/* custom scrollbar styling (if you want to show in specific containers) */
+.custom-scrollbar {
+    overflow-y: scroll;
+    scrollbar-width: thin;
+}
+.custom-scrollbar::-webkit-scrollbar {
     width: 4px;
 }
-
-.custom-scrollbar::-webkit-scrollbar-thumb{
-    background-color: rgba(100,100,100,0.4);
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-secondary);
     border-radius: 10px;
 }
-
-.custom-scrollbar::-webkit-scrollbar-track{
+.custom-scrollbar::-webkit-scrollbar-track {
     background: transparent;
 }
 
-@layer utilities{
-    /*Animate text with shine effect*/
-    @keyframes text-shine{
-
-        0%{
-            background-position: 0% 50%;
-        }
-        100%{
-            background-position: 1005 50%;
-        }
-        
+@layer utilities {
+    /* Animate text with shine effect */
+    @keyframes text-shine {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
     }
 
-    .animate-text-shine{
+    .animate-text-shine {
+        background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 300% 300%;
         animation: text-shine 3s ease-in-out infinite alternate;
     }
 
+    /* Blob animations */
     @keyframes blob1 {
         0%, 100% {transform: translate(0px,0px) scale(1);}
-         33% {transform: translate(30px,-60px) scale(1.1);}
-         66% {transform: translate(-20px,20px) scale(0.9);}
-        
+        33% {transform: translate(30px,-60px) scale(1.1);}
+        66% {transform: translate(-20px,20px) scale(0.9);}
     }
-
-     @keyframes blob2 {
+    @keyframes blob2 {
         0%, 100% {transform: translate(0px,0px) scale(1);}
-         33% {transform: translate(-40px,60px) scale(1.05);}
-         66% {transform: translate(20px,-40px) scale(0.95);}
-        
+        33% {transform: translate(-40px,60px) scale(1.05);}
+        66% {transform: translate(20px,-40px) scale(0.95);}
     }
-
-     @keyframes blob3 {
+    @keyframes blob3 {
         0%, 100% {transform: translate(0px,0px) scale(1);}
-         33% {transform: translate(20px,140px) scale(1.15);}
-         66% {transform: translate(-30px,-30px) scale(0.85);}
-        
+        33% {transform: translate(20px,140px) scale(1.15);}
+        66% {transform: translate(-30px,-30px) scale(0.85);}
     }
 
-    .animate-blob1{
-
-        animation:blob1 8s ease-in-out infinite;
-
-    }
-
-    .animate-blob2{
-
-        animation:blob2 10s ease-in-out infinite;
-
-    }
-
-    .animate-blob3{
-
-        animation:blob3 12s ease-in-out infinite;
-
-    }
-
-
+    .animate-blob1 { animation: blob1 8s ease-in-out infinite; }
+    .animate-blob2 { animation: blob2 10s ease-in-out infinite; }
+    .animate-blob3 { animation: blob3 12s ease-in-out infinite; }
 }
 
-.input-box{
-    @apply w-full flex justify-between gap-3 text-sm text-black bg-gray-50/50 rounded px-4 py-3 mb-4 mt-3 border-gray-100 outline-none focus-within:border-orange-300;
-
+/* Input box styling */
+.input-box {
+    @apply w-full flex justify-between gap-3 text-sm text-black bg-gray-100 rounded px-4 py-3 mb-4 mt-3 border border-gray-200 outline-none focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-300;
 }
 
-.btn-primary{
-    @apply w-full flex items-center justify-center gap-3 text-sm font-medium text-white bg-black shadow-lg shadow-orange-600/5 p-[10px] rounded-md my-1 hover:bg-orange-600/15 hover:text-black cursor-pointer;
+/* Primary button */
+.btn-primary {
+    @apply w-full flex items-center justify-center gap-3 text-sm font-medium text-white bg-gradient-to-r from-indigo-600 to-cyan-500 shadow-lg shadow-indigo-500/30 p-[10px] rounded-md my-1 hover:scale-105 hover:shadow-xl transition-transform cursor-pointer;
 }
 
-.btn-small{
-    @apply flex items-center justify-center gap-3 bg-linear-to-r from-[#FF9324] to-[#e99a4b] text-sm font-semibold  text-white px-7 py-2 rounded-lg hover:bg-black hover:text-white transition-colors cursor-pointer hover:shadow-2xl hover:shadow-orange-300; 
+/* Small button */
+.btn-small {
+    @apply flex items-center justify-center gap-3 bg-gradient-to-r from-orange-500 to-pink-500 text-sm font-semibold text-white px-7 py-2 rounded-lg hover:bg-indigo-700 hover:text-white transition-colors cursor-pointer hover:shadow-2xl hover:shadow-indigo-400;
 }
-
-
